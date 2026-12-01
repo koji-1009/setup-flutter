@@ -28,7 +28,7 @@
 		"semver": "^7.8.5"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "2.6.8",
+		"@biomejs/biome": "2.6.9",
 		"@mizchi/mutator": "0.5.5",
 		"@types/node": "^26.6.11",
 		"@types/semver": "^7.8.0",
