@@ -10625,8 +10625,8 @@ var require_fetch = __commonJSMin(((exports, module) => {
 		}
 		if (!request.headersList.contains("accept", true)) request.headersList.append("accept", "*/*", true);
 		if (!request.headersList.contains("accept-language", true)) request.headersList.append("accept-language", "*", true);
-		if (request.priority === null) {}
-		if (subresourceSet.has(request.destination)) {}
+		request.priority;
+		subresourceSet.has(request.destination);
 		mainFetch(fetchParams).catch((err) => {
 			fetchParams.controller.terminate(err);
 		});
@@ -10658,7 +10658,7 @@ var require_fetch = __commonJSMin(((exports, module) => {
 		})();
 		if (recursive) return response;
 		if (response.status !== 0 && !response.internalResponse) {
-			if (request.responseTainting === "cors") {}
+			request.responseTainting;
 			if (request.responseTainting === "basic") response = filterResponse(response, "basic");
 			else if (request.responseTainting === "cors") response = filterResponse(response, "cors");
 			else if (request.responseTainting === "opaque") response = filterResponse(response, "opaque");
@@ -10802,7 +10802,7 @@ var require_fetch = __commonJSMin(((exports, module) => {
 		let response = null;
 		let actualResponse = null;
 		const timingInfo = fetchParams.timingInfo;
-		if (request.serviceWorkers === "all") {}
+		request.serviceWorkers;
 		if (response === null) {
 			if (request.redirect === "follow") request.serviceWorkers = "none";
 			actualResponse = response = await httpNetworkOrCacheFetch(fetchParams);
@@ -10877,7 +10877,7 @@ var require_fetch = __commonJSMin(((exports, module) => {
 		if (httpRequest.body == null && ["POST", "PUT"].includes(httpRequest.method)) contentLengthHeaderValue = "0";
 		if (contentLength != null) contentLengthHeaderValue = isomorphicEncode(`${contentLength}`);
 		if (contentLengthHeaderValue != null) httpRequest.headersList.append("content-length", contentLengthHeaderValue, true);
-		if (contentLength != null && httpRequest.keepalive) {}
+		contentLength != null && httpRequest.keepalive;
 		if (httpRequest.referrer instanceof URL) httpRequest.headersList.append("referer", isomorphicEncode(httpRequest.referrer.href), true);
 		appendRequestOriginHeader(httpRequest);
 		appendFetchMetadata(httpRequest);
@@ -10894,13 +10894,12 @@ var require_fetch = __commonJSMin(((exports, module) => {
 			else httpRequest.headersList.append("accept-encoding", "gzip, deflate", true);
 		}
 		httpRequest.headersList.delete("host", true);
-		if (includeCredentials) {}
 		httpRequest.cache = "no-store";
-		if (httpRequest.cache !== "no-store" && httpRequest.cache !== "reload") {}
+		httpRequest.cache !== "no-store" && httpRequest.cache;
 		if (response == null) {
 			if (httpRequest.cache === "only-if-cached") return makeNetworkError("only if cached");
 			const forwardResponse = await httpNetworkFetch(httpFetchParams, includeCredentials, isNewConnectionFetch);
-			if (!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status <= 399) {}
+			!safeMethodsSet.has(httpRequest.method) && forwardResponse.status >= 200 && forwardResponse.status;
 			if (response == null) response = forwardResponse;
 		}
 		response.urlList = [...httpRequest.urlList];
@@ -10916,7 +10915,6 @@ var require_fetch = __commonJSMin(((exports, module) => {
 			fetchParams.controller.connection.destroy();
 			response = await httpNetworkOrCacheFetch(fetchParams, isAuthenticationFetch, true);
 		}
-		if (isAuthenticationFetch) {}
 		return response;
 	}
 	async function httpNetworkFetch(fetchParams, includeCredentials = false, forceNewConnection = false) {
@@ -10935,7 +10933,7 @@ var require_fetch = __commonJSMin(((exports, module) => {
 		let response = null;
 		const timingInfo = fetchParams.timingInfo;
 		request.cache = "no-store";
-		if (request.mode === "websocket") {}
+		request.mode;
 		let requestBody = null;
 		if (request.body == null && fetchParams.processRequestEndOfBody) queueMicrotask(() => fetchParams.processRequestEndOfBody());
 		else if (request.body != null) {
@@ -11485,11 +11483,6 @@ var require_util$4 = __commonJSMin(((exports, module) => {
 	var { types } = __require("node:util");
 	var { StringDecoder } = __require("string_decoder");
 	var { btoa } = __require("node:buffer");
-	var staticPropertyDescriptors = {
-		enumerable: true,
-		writable: false,
-		configurable: false
-	};
 	function readOperation(fr, blob, type, encodingName) {
 		if (fr[kState] === "loading") throw new DOMException("Invalid state", "InvalidStateError");
 		fr[kState] = "loading";
@@ -11612,7 +11605,11 @@ var require_util$4 = __commonJSMin(((exports, module) => {
 		}, new Uint8Array(size));
 	}
 	module.exports = {
-		staticPropertyDescriptors,
+		staticPropertyDescriptors: {
+			enumerable: true,
+			writable: false,
+			configurable: false
+		},
 		readOperation,
 		fireAProgressEvent
 	};
@@ -14703,7 +14700,7 @@ var require_undici = __commonJSMin(((exports, module) => {
 // node_modules/@actions/http-client/lib/index.js
 var import_tunnel = __toESM(require_tunnel(), 1);
 var import_undici = require_undici();
-var __awaiter$23 = function(thisArg, _arguments, P, generator) {
+var __awaiter$23 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -14729,7 +14726,7 @@ var __awaiter$23 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var HttpCodes;
 (function(HttpCodes) {
 	HttpCodes[HttpCodes["OK"] = 200] = "OK";
@@ -15186,7 +15183,7 @@ var HttpClient = class {
 };
 var lowercaseKeys = (obj) => Object.keys(obj).reduce((c, k) => (c[k.toLowerCase()] = obj[k], c), {});
 // node_modules/@actions/http-client/lib/auth.js
-var __awaiter$22 = function(thisArg, _arguments, P, generator) {
+var __awaiter$22 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -15212,7 +15209,7 @@ var __awaiter$22 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var BearerCredentialHandler = class {
 	constructor(token) {
 		this.token = token;
@@ -15231,7 +15228,7 @@ var BearerCredentialHandler = class {
 	}
 };
 // node_modules/@actions/core/lib/summary.js
-var __awaiter$20 = function(thisArg, _arguments, P, generator) {
+var __awaiter$20 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -15257,7 +15254,7 @@ var __awaiter$20 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var { access: access$1, appendFile, writeFile } = promises;
 var SUMMARY_ENV_VAR = "GITHUB_STEP_SUMMARY";
 var Summary = class {
@@ -15384,7 +15381,7 @@ var Summary = class {
 };
 new Summary();
 // node_modules/@actions/io/lib/io-util.js
-var __awaiter$19 = function(thisArg, _arguments, P, generator) {
+var __awaiter$19 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -15410,7 +15407,7 @@ var __awaiter$19 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var { chmod, copyFile, lstat, mkdir, open, readdir, rename, rm, rmdir, stat, symlink, unlink } = fs.promises;
 var IS_WINDOWS$8 = process.platform === "win32";
 fs.constants.O_RDONLY;
@@ -15490,7 +15487,7 @@ function isUnixExecutable(stats) {
 	return (stats.mode & 1) > 0 || (stats.mode & 8) > 0 && process.getgid !== void 0 && stats.gid === process.getgid() || (stats.mode & 64) > 0 && process.getuid !== void 0 && stats.uid === process.getuid();
 }
 // node_modules/@actions/io/lib/io.js
-var __awaiter$18 = function(thisArg, _arguments, P, generator) {
+var __awaiter$18 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -15516,7 +15513,7 @@ var __awaiter$18 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 function mv(source_1, dest_1) {
 	return __awaiter$18(this, arguments, void 0, function* (source, dest, options = {}) {
 		if (yield exists(dest)) {
@@ -15599,7 +15596,7 @@ function findInPath(tool) {
 	});
 }
 // node_modules/@actions/exec/lib/toolrunner.js
-var __awaiter$17 = function(thisArg, _arguments, P, generator) {
+var __awaiter$17 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -15625,7 +15622,7 @@ var __awaiter$17 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var IS_WINDOWS$7 = process.platform === "win32";
 var ToolRunner = class extends events.EventEmitter {
 	constructor(toolPath, args, options) {
@@ -15941,7 +15938,7 @@ var ExecState = class ExecState extends events.EventEmitter {
 	}
 };
 // node_modules/@actions/exec/lib/exec.js
-var __awaiter$16 = function(thisArg, _arguments, P, generator) {
+var __awaiter$16 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -15967,7 +15964,7 @@ var __awaiter$16 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 function exec(commandLine, args, options) {
 	return __awaiter$16(this, void 0, void 0, function* () {
 		const commandArgs = argStringToArray(commandLine);
@@ -17601,6 +17598,9 @@ minimatch.escape = escape$1;
 minimatch.unescape = unescape;
 process.platform;
 process.platform;
+var __await = (0, function(v) {
+	return this instanceof __await ? (this.v = v, this) : new __await(v);
+});
 process.platform;
 // node_modules/semver/internal/constants.js
 var require_constants = __commonJSMin(((exports, module) => {
@@ -19136,7 +19136,7 @@ var ManifestFilename = "manifest.txt";
 10 * Math.pow(1024, 3);
 var CacheReadDeniedMessagePrefix = "cache read denied:";
 // node_modules/@actions/cache/lib/internal/cacheUtils.js
-var __awaiter$10 = function(thisArg, _arguments, P, generator) {
+var __awaiter$10 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -19162,7 +19162,7 @@ var __awaiter$10 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var versionSalt = "1.0";
 function createTempDirectory() {
 	return __awaiter$10(this, void 0, void 0, function* () {
@@ -24316,7 +24316,10 @@ function convertHttpClient(requestPolicyClient) {
 	} };
 }
 // node_modules/fast-xml-parser/src/util.js
-var regexName = new RegExp("^[:A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD][:A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD\\-.\\d\\u00B7\\u0300-\\u036F\\u203F-\\u2040]*$");
+var nameStartChar = ":A-Za-z_\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02FF\\u0370-\\u037D\\u037F-\\u1FFF\\u200C-\\u200D\\u2070-\\u218F\\u2C00-\\u2FEF\\u3001-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFFD";
+var nameChar = nameStartChar + "\\-.\\d\\u00B7\\u0300-\\u036F\\u203F-\\u2040";
+var nameRegexp = "[" + nameStartChar + "][" + nameChar + "]*";
+var regexName = new RegExp("^" + nameRegexp + "$");
 function getAllMatches(string, regex) {
 	const matches = [];
 	let match = regex.exec(string);
@@ -44334,7 +44337,7 @@ var RateLimitError = class extends Error {
 	}
 };
 // node_modules/@actions/cache/lib/internal/requestUtils.js
-var __awaiter$8 = function(thisArg, _arguments, P, generator) {
+var __awaiter$8 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -44360,7 +44363,7 @@ var __awaiter$8 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 function isSuccessStatusCode(statusCode) {
 	if (!statusCode) return false;
 	return statusCode >= 200 && statusCode < 300;
@@ -44435,7 +44438,7 @@ function retryHttpClientResponse(name_1, method_1) {
 	});
 }
 // node_modules/@actions/cache/lib/internal/downloadUtils.js
-var __awaiter$7 = function(thisArg, _arguments, P, generator) {
+var __awaiter$7 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -44461,7 +44464,7 @@ var __awaiter$7 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 function pipeResponseToStream(response, output) {
 	return __awaiter$7(this, void 0, void 0, function* () {
 		yield util.promisify(stream.pipeline)(response.message, output);
@@ -44839,7 +44842,7 @@ function getUserAgentString() {
 	return `@actions/cache-${import_package_version.version}`;
 }
 // node_modules/@actions/cache/lib/internal/cacheHttpClient.js
-var __awaiter$6 = function(thisArg, _arguments, P, generator) {
+var __awaiter$6 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -44865,7 +44868,7 @@ var __awaiter$6 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 function getCacheApiUrl(resource) {
 	const baseUrl = getCacheServiceURL();
 	if (!baseUrl) throw new Error("Cache Service Url not found, unable to restore cache.");
@@ -45448,11 +45451,7 @@ var BinaryReader = class {
 function assert(condition, msg) {
 	if (!condition) throw new Error(msg);
 }
-var FLOAT32_MAX = 34028234663852886e22;
-var FLOAT32_MIN = -34028234663852886e22;
-var UINT32_MAX = 0xffffffff;
-var INT32_MAX = 0x7fffffff;
-var INT32_MIN = -0x80000000;
+var FLOAT32_MAX = 34028234663852886e22, FLOAT32_MIN = -34028234663852886e22, UINT32_MAX = 0xffffffff, INT32_MAX = 0x7fffffff, INT32_MIN = -0x80000000;
 function assertInt32(arg) {
 	if (typeof arg !== "number") throw new Error("invalid int 32: " + typeof arg);
 	if (!Number.isInteger(arg) || arg > INT32_MAX || arg < INT32_MIN) throw new Error("invalid int 32: " + arg);
@@ -45617,8 +45616,7 @@ var defaultsWrite = {
 	enumAsInteger: false,
 	useProtoFieldName: false,
 	prettySpaces: 0
-};
-var defaultsRead = { ignoreUnknownFields: false };
+}, defaultsRead = { ignoreUnknownFields: false };
 function jsonReadOptions(options) {
 	return options ? Object.assign(Object.assign({}, defaultsRead), options) : defaultsRead;
 }
@@ -47349,7 +47347,7 @@ function maskSecretUrls(body) {
 	if ("signed_download_url" in body && typeof body.signed_download_url === "string") maskSigUrl(body.signed_download_url);
 }
 // node_modules/@actions/cache/lib/internal/shared/cacheTwirpClient.js
-var __awaiter$5 = function(thisArg, _arguments, P, generator) {
+var __awaiter$5 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -47375,7 +47373,7 @@ var __awaiter$5 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var CacheServiceClient = class {
 	constructor(userAgent, maxAttempts, baseRetryIntervalMilliseconds, retryMultiplier) {
 		this.maxAttempts = 5;
@@ -47485,7 +47483,7 @@ function internalCacheTwirpClient(options) {
 	return new CacheServiceClientJSON(new CacheServiceClient(getUserAgentString(), options === null || options === void 0 ? void 0 : options.maxAttempts, options === null || options === void 0 ? void 0 : options.retryIntervalMs, options === null || options === void 0 ? void 0 : options.retryMultiplier));
 }
 // node_modules/@actions/cache/lib/internal/tar.js
-var __awaiter$4 = function(thisArg, _arguments, P, generator) {
+var __awaiter$4 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -47511,7 +47509,7 @@ var __awaiter$4 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var IS_WINDOWS$1 = process.platform === "win32";
 function getTarPath() {
 	return __awaiter$4(this, void 0, void 0, function* () {
@@ -47670,7 +47668,7 @@ function extractTar$1(archivePath, compressionMethod) {
 	});
 }
 // node_modules/@actions/cache/lib/cache.js
-var __awaiter$3 = function(thisArg, _arguments, P, generator) {
+var __awaiter$3 = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -47696,7 +47694,7 @@ var __awaiter$3 = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var ValidationError = class ValidationError extends Error {
 	constructor(message) {
 		super(message);
@@ -47773,11 +47771,11 @@ function restoreCacheV1(paths_1, primaryKey_1, restoreKeys_1, options_1) {
 			yield extractTar$1(archivePath, compressionMethod);
 			info("Cache restored successfully");
 			return cacheEntry.cacheKey;
-		} catch (error$1) {
-			const typedError = error$1;
-			if (typedError.name === ValidationError.name) throw error$1;
-			else if (typedError instanceof HttpClientError && typeof typedError.statusCode === "number" && typedError.statusCode >= 500) error(`Failed to restore: ${error$1.message}`);
-			else warning(`Failed to restore: ${error$1.message}`);
+		} catch (error$3) {
+			const typedError = error$3;
+			if (typedError.name === ValidationError.name) throw error$3;
+			else if (typedError instanceof HttpClientError && typeof typedError.statusCode === "number" && typedError.statusCode >= 500) error(`Failed to restore: ${error$3.message}`);
+			else warning(`Failed to restore: ${error$3.message}`);
 		} finally {
 			try {
 				yield unlinkFile(archivePath);
@@ -47834,11 +47832,11 @@ function restoreCacheV2(paths_1, primaryKey_1, restoreKeys_1, options_1) {
 			yield extractTar$1(archivePath, compressionMethod);
 			info("Cache restored successfully");
 			return response.matchedKey;
-		} catch (error$4) {
-			const typedError = error$4;
-			if (typedError.name === ValidationError.name) throw error$4;
-			else if (typedError instanceof HttpClientError && typeof typedError.statusCode === "number" && typedError.statusCode >= 500) error(`Failed to restore: ${error$4.message}`);
-			else warning(`Failed to restore: ${error$4.message}`);
+		} catch (error$1) {
+			const typedError = error$1;
+			if (typedError.name === ValidationError.name) throw error$1;
+			else if (typedError instanceof HttpClientError && typeof typedError.statusCode === "number" && typedError.statusCode >= 500) error(`Failed to restore: ${error$1.message}`);
+			else warning(`Failed to restore: ${error$1.message}`);
 		} finally {
 			try {
 				if (archivePath) yield unlinkFile(archivePath);
@@ -48242,7 +48240,7 @@ async function installFromGit(url, ref, sdkPath, commitHash) {
 	await execWithTimeout(join(sdkPath, "bin", "flutter"), ["precache"], PRECACHE_TIMEOUT_MS);
 }
 // node_modules/@actions/tool-cache/lib/tool-cache.js
-var __awaiter = function(thisArg, _arguments, P, generator) {
+var __awaiter = (0, function(thisArg, _arguments, P, generator) {
 	function adopt(value) {
 		return value instanceof P ? value : new P(function(resolve) {
 			resolve(value);
@@ -48268,7 +48266,7 @@ var __awaiter = function(thisArg, _arguments, P, generator) {
 		}
 		step((generator = generator.apply(thisArg, _arguments || [])).next());
 	});
-};
+});
 var IS_WINDOWS = process.platform === "win32";
 process.platform;
 function extractTar(file_1, dest_1) {
