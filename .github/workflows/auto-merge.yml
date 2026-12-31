@@ -52,9 +52,11 @@ jobs:
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
 
+      # GITHUB_TOKEN cannot merge changes to .github/workflows/, so GitHub Actions updates are merged by hand
       - name: Auto-merge patch and minor updates
         if: |
           (steps.metadata.outputs.update-type == 'version-update:semver-patch' || steps.metadata.outputs.update-type == 'version-update:semver-minor')
+          && steps.metadata.outputs.package-ecosystem != 'github_actions'
           && !contains(steps.metadata.outputs.dependency-names, '@biomejs/biome')
           && !contains(steps.metadata.outputs.dependency-names, '@mizchi/mutator')
         run: gh pr merge --auto --squash "$PR_URL"
