@@ -21,6 +21,7 @@ updates:
         dependency-type: development
         exclude-patterns:
           - "@biomejs/biome"
+          - "@mizchi/mutator"
 
   - package-ecosystem: github-actions
     directory: /
